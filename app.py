@@ -46,15 +46,15 @@ def home():
     return f"""<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgriNova</title>
     <style>body{{font-family:Arial;background:#f4f8f4;padding:12px;margin:0;padding-bottom:80px}}.card{{background:white;padding:16px;border-radius:18px;margin-top:14px;box-shadow:0 2px 8px #0001}}input,select{{width:100%;padding:11px;border-radius:10px;border:1px solid #ccc;margin-top:8px;box-sizing:border-box}}.btn{{background:#ff9800;color:white;border:none;padding:13px;width:100%;border-radius:12px;font-weight:bold;margin-top:8px}}.grid{{display:grid;grid-template-columns:1fr 1fr;gap:10px}}.box{{background:#e8f5e9;padding:14px;border-radius:14px;text-align:center}}.nav{{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #ddd;font-size:12px;text-align:center}}</style></head><body>
     <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:22px">🌿 Agri<span style="color:#7cb342">Nova</span></b><a href="/?lang={'sw' if lang=='en' else 'en'}" style="background:#2e7d32;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold">SW / EN</a></div>
-    <h2>{t['hello']}</h2> → <h2 id="home">{t['hello']}</h2>
+    <h2 id="home">{t['hello']}</h2>
     <div class="card" style="background:linear-gradient(135deg,#a5d6a7,#fff9c4)"><b>📍 Kakamega, Kenya</b><h1>{get_weather()} ☀️</h1><p>Sunny • Good day for farming</p></div>
     <div class="card"><h3>Your Farm Overview</h3><div class="grid"><div class="box">🌽<br><b>4</b><br>Crops</div><div class="box">🐄<br><b>12</b><br>Livestock</div><div class="box">✅<br><b>3</b><br>Tasks Today</div><div class="box">💸<br><b>KSh 8,450</b><br>Expenses</div></div></div>
-    <div class="card"><h3>🌱 Crop Health</h3> → <div class="card" id="crops"><h3>🌱 Crop Health</h3>
-    <div class="card"><h3>📈 {t['market']}</h3> → <div class="card" id="market"><h3>📈 {t['market']}</h3>
+    <div class="card" id="crops"><h3>🌱 Crop Health</h3>
+    <div class="card" id="market"><h3>📈 {t['market']}</h3>
     <div class="card"><h3>🔮 Price Predictor</h3><form method="POST"><select name="crop"><option>Maize</option><option>Beans</option><option>Milk</option><option>Sukuma</option><option>Potatoes</option></select><select name="county"><option>Kakamega</option><option>Eldoret</option><option>Nakuru</option><option>Nairobi</option><option>Kisumu</option></select><button class="btn" name="predict" value="1">Predict Price</button></form></div>
     {pred}
-    <div class="card"><h3>💰 Finance</h3> → <div class="card" id="profile"><h3>💰 Finance</h3>
-    <div class="card"><h3>💰 Finance</h3> → <div class="card" id="profile"><h3>💰 Finance</h3>
+    <div class="card" id="profile"><h3>💰 Finance</h3>
+    <div class="card" id="sell"><h3>🛒 {t['sell']}</h3>
     <div class="card"><h3>🛍️ Marketplace ({len(PRODUCTS)})</h3><form><input type="hidden" name="lang" value="{lang}"><input name="q" placeholder="🔍 Search maize, Kakamega..."><button class="btn">Search</button></form>{items}</div>
     <div class="nav"><a href="#home" style="text-decoration:none;color:black">🏠<br>Home</a><a href="#crops" style="text-decoration:none;color:black">🌱<br>Crops</a><a href="#sell" style="background:#43a047;color:white;width:44px;height:44px;border-radius:50%;font-size:24px;line-height:44px;text-decoration:none">+</a><a href="#market" style="text-decoration:none;color:black">📈<br>Market</a><a href="#profile" style="text-decoration:none;color:black">👤<br>Profile</a></div>
 
