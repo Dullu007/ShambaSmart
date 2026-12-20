@@ -57,7 +57,7 @@ def home():
     <div class="card" id="sell"><h3>🛒 {t['sell']}</h3>
     <div class="card"><h3>🛍️ Marketplace ({len(PRODUCTS)})</h3><form><input type="hidden" name="lang" value="{lang}"><input name="q" placeholder="🔍 Search maize, Kakamega..."><button class="btn">Search</button></form>{items}</div>
     <div class="nav"><a href="#home" style="text-decoration:none;color:black">🏠<br>Home</a><a href="#crops" style="text-decoration:none;color:black">🌱<br>Crops</a><a href="#sell" style="background:#43a047;color:white;width:44px;height:44px;border-radius:50%;font-size:24px;line-height:44px;text-decoration:none">+</a><a href="#market" style="text-decoration:none;color:black">📈<br>Market</a><a href="#profile" style="text-decoration:none;color:black">👤<br>Profile</a></div>
-
+    </body></html>"""
 @app.route('/delete/<int:pid>')
 def delete(pid):
     global PRODUCTS
